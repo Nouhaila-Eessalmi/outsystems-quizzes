@@ -1,0 +1,313 @@
+<!DOCTYPE html>
+<html lang="pt-PT">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Simulado O11 Associate Developer</title>
+<meta name="claude:search" content="Simulador de exame de escolha múltipla para a certificação OutSystems 11 Associate Developer (Reactive). Tem um modo exame com 50 perguntas e cronómetro de 2 horas, um modo treino por tema com correção imediata e uma revisão resumida de cada tema. Estilo de página editorial com vermelho e azul-ardósia.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Source+Serif+4:opsz,wght@8..60,600;8..60,700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fff,#10191e);--ink:light-dark(#121212,#eef2f4);--mut:light-dark(#555,#a9b6bd);--red:#e3120b;--sl:light-dark(#2e6f8e,#7fb6cf);--pan:light-dark(#e3ecf0,#1a2830);--line:light-dark(#d5dde1,#2b3b44);--ok:light-dark(#1d7a46,#5fd08f);--bad:light-dark(#c0170f,#ff7b73)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Inter,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:"Source Serif 4",Georgia,serif;line-height:1.1;margin:0}
+button{font:inherit;cursor:pointer;min-height:44px;border-radius:6px;border:1px solid var(--line);background:var(--bg);color:var(--ink);padding:8px 16px}
+button:focus-visible,select:focus-visible{outline:3px solid var(--sl);outline-offset:2px}
+.wrap{max-width:1240px;margin:0 auto;padding:0 16px}
+code{font-size:.92em;background:var(--pan);padding:1px 5px;border-radius:4px;overflow-wrap:anywhere}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<style>
+header{border-bottom:1px solid var(--line)}
+.top{display:flex;align-items:center;gap:16px;flex-wrap:wrap;padding:14px 0}
+.tab{background:var(--red);color:#fff;font-weight:700;padding:4px 10px;border-radius:3px;font-size:14px}
+nav{display:flex;gap:4px;margin-left:auto;flex-wrap:wrap}
+nav button{border:0;background:none;border-bottom:3px solid transparent;border-radius:0;font-weight:600}
+nav button[aria-current=true]{border-bottom-color:var(--red)}
+</style>
+<header><div class="wrap top"><span class="tab">O11</span><strong>Associate Developer · Reactive</strong>
+<nav><button data-v="home" aria-current="true">Início</button><button data-v="exam">Simulado</button><button data-v="train">Treino</button><button data-v="rev">Revisão</button></nav></div></header>
+
+<style>
+.view{display:none;padding:32px 0 56px}.view.on{display:block}
+.hero{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:32px;align-items:center}
+.hero h1{font-size:clamp(32px,5vw,52px);margin-bottom:14px}
+.hero p{color:var(--mut);max-width:60ch}
+.facts{display:flex;gap:28px;flex-wrap:wrap;margin:22px 0}
+.facts b{display:block;font-family:"Source Serif 4",serif;font-size:34px;color:var(--red)}
+.facts span{font-size:14px;color:var(--mut)}
+.go{background:var(--red);color:#fff;border-color:var(--red);font-weight:700;padding:10px 22px}
+.alt{border-color:var(--sl);color:var(--sl);font-weight:600}
+.wt{background:var(--pan);border-radius:10px;padding:20px}
+.wt h3{font-size:20px;margin-bottom:10px}
+.wr{display:grid;grid-template-columns:minmax(0,10em) minmax(0,1fr) 2.2em;gap:8px;align-items:center;font-size:14px;padding:4px 0}
+.wr i{display:block;height:10px;background:var(--sl);border-radius:3px}
+.wr em{font-style:normal;text-align:right;font-weight:600}
+@media(max-width:800px){.hero{grid-template-columns:minmax(0,1fr)}}
+</style>
+<section class="view on" id="home"><div class="wrap hero">
+<div><h1>Simulado de exame O11, com 50 perguntas novas</h1>
+<p>Perguntas de cenário, distribuídas pelos temas do exame Associate Developer (O11, Reactive Web). As respostas só aparecem no fim, com a explicação de cada uma, tal como num exame a sério.</p>
+<div class="facts"><div><b>50</b><span>perguntas</span></div><div><b>2 h</b><span>de tempo</span></div><div><b>35</b><span>para passar (70%)</span></div></div>
+<div style="display:flex;gap:10px;flex-wrap:wrap"><button class="go" id="startBtn">Começar o simulado</button><button class="alt" data-go="train">Treinar por tema</button></div>
+<p id="resumeNote" style="font-size:14px"></p></div>
+<div class="wt"><h3>Perguntas por tema</h3><div id="weights"></div></div>
+</div>
+<style>
+.guide{margin-top:40px;border-top:3px solid var(--ink);padding-top:20px}
+.guide h2{font-size:30px;margin-bottom:14px}
+.steps{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,220px),1fr));gap:16px;margin:0;padding:0;list-style:none}
+.steps li{background:var(--pan);border-radius:10px;padding:16px}
+.steps b{display:block;color:var(--red);font-family:"Source Serif 4",serif;font-size:20px;margin-bottom:4px}
+.note{font-size:13px;color:var(--mut);margin-top:18px;max-width:75ch}
+</style>
+<div class="wrap guide"><h2>Como usar este guia de estudo</h2>
+<ol class="steps">
+<li><b>1. Rever</b>Abre o separador Revisão. Lê primeiro os temas com mais perguntas: Screen Widgets, Aggregates e Logic Flows.</li>
+<li><b>2. Treinar</b>No Treino, escolhe um tema. Cada resposta é corrigida logo, com a explicação.</li>
+<li><b>3. Fazer o simulado</b>Faz as 50 perguntas em 2 horas, sem ajuda. Podes marcar perguntas para rever.</li>
+<li><b>4. Corrigir</b>No fim, vê só as erradas. Volta à Revisão dos temas a vermelho e repete.</li>
+</ol>
+<p class="note">Guia de estudo feito pela comunidade. Não é material oficial da OutSystems. Confirma sempre na documentação oficial do O11. O teu progresso fica guardado só no teu browser.</p>
+</div></section>
+
+<style>
+.bar{display:flex;gap:12px;align-items:center;flex-wrap:wrap;margin-bottom:18px}
+.timer{font-family:"Source Serif 4",serif;font-size:28px;font-weight:700}
+.timer.low{color:var(--red)}
+.qcard{border-top:3px solid var(--ink);padding-top:18px}
+.qmeta{font-size:14px;color:var(--sl);font-weight:600;margin-bottom:6px}
+.qtext{font-size:18px;margin:0 0 16px;max-width:75ch}
+.opts{display:grid;gap:10px;max-width:820px}
+.opt{display:flex;gap:12px;text-align:left;align-items:flex-start;padding:12px 14px;border-radius:8px;width:100%}
+.opt b{flex:none;width:1.6em;height:1.6em;border-radius:50%;display:grid;place-items:center;background:var(--pan);font-size:14px}
+.opt[aria-pressed=true]{border-color:var(--sl);box-shadow:inset 0 0 0 1px var(--sl)}
+.opt[aria-pressed=true] b{background:var(--sl);color:#fff}
+.opt.right{border-color:var(--ok);box-shadow:inset 0 0 0 1px var(--ok)}
+.opt.wrong{border-color:var(--bad);box-shadow:inset 0 0 0 1px var(--bad)}
+.qnav{display:flex;gap:10px;margin:20px 0;flex-wrap:wrap}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(44px,1fr));gap:6px;margin-top:18px}
+.grid button{padding:0;font-size:14px}
+.grid .done{background:var(--pan);font-weight:700}
+.grid .flag{border-color:var(--red);color:var(--red)}
+.grid .cur{outline:2px solid var(--ink)}
+.exp{background:var(--pan);border-left:4px solid var(--sl);padding:14px 16px;border-radius:0 8px 8px 0;margin-top:14px;max-width:820px}
+.dlg{position:fixed;inset:0;background:rgb(0 0 0/.45);display:none;place-items:center;padding:16px;z-index:9}
+.dlg.on{display:grid}
+.dlg div{background:var(--bg);border-radius:10px;padding:22px;max-width:420px}
+</style>
+<section class="view" id="exam"><div class="wrap">
+<div class="bar"><span class="timer" id="timer">2:00:00</span><span id="prog" style="color:var(--mut)"></span>
+<button class="alt" id="flagBtn" style="margin-left:auto">Marcar para rever</button><button class="go" id="submitBtn">Entregar</button></div>
+<div id="examQ"></div>
+<div class="qnav"><button id="prevBtn">← Anterior</button><button id="nextBtn">Seguinte →</button></div>
+<div class="grid" id="grid"></div>
+<p style="font-size:13px;color:var(--mut)">Cinzento = respondida · contorno vermelho = marcada para rever. O progresso fica guardado neste browser.</p>
+</div></section>
+
+<div class="dlg" id="dlg"><div><h3 style="margin-bottom:10px">Entregar o simulado?</h3><p id="dlgTxt"></p><div style="display:flex;gap:10px;justify-content:flex-end"><button id="dlgNo">Continuar a responder</button><button class="go" id="dlgYes">Entregar</button></div></div></div>
+
+<style>
+.score{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.2fr);gap:32px;align-items:start}
+.big{font-family:"Source Serif 4",serif;font-size:clamp(56px,9vw,96px);font-weight:700;line-height:1}
+.pass{color:var(--ok)}.fail{color:var(--red)}
+.tr{display:grid;grid-template-columns:minmax(0,12em) minmax(0,1fr) 3.4em;gap:10px;align-items:center;font-size:14px;padding:5px 0;border-bottom:1px solid var(--line)}
+.tr .t{height:12px;background:var(--pan);border-radius:3px;overflow:hidden}
+.tr .t i{display:block;height:100%}
+.rq{border-top:1px solid var(--line);padding:18px 0}
+.rq h4{margin:0 0 6px;font-size:15px}
+.tag{font-size:13px;font-weight:700;padding:2px 8px;border-radius:3px;color:#fff}
+@media(max-width:800px){.score{grid-template-columns:minmax(0,1fr)}}
+</style>
+<section class="view" id="res"><div class="wrap">
+<div class="score"><div><p style="margin:0;color:var(--mut)">Resultado</p><div class="big" id="bigScore"></div><h2 id="verdict" style="font-size:32px;margin:8px 0"></h2><p id="resInfo" style="color:var(--mut)"></p>
+<div style="display:flex;gap:10px;flex-wrap:wrap"><button class="go" id="againBtn">Novo simulado</button><button class="alt" id="onlyWrong">Ver só as erradas</button></div></div>
+<div><h3 style="font-size:22px;margin-bottom:8px">Por tema: o que rever primeiro</h3><div id="byTopic"></div></div></div>
+<h2 style="font-size:30px;margin:40px 0 4px">Correção com explicações</h2><div id="review"></div>
+</div></section>
+
+<style>
+.chips{display:flex;gap:8px;flex-wrap:wrap;margin:14px 0 24px}
+.chips button{border-radius:999px;font-size:14px}
+.chips button[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+</style>
+<section class="view" id="train"><div class="wrap">
+<h1 style="font-size:clamp(30px,4vw,44px)">Treino por tema</h1>
+<p style="color:var(--mut);max-width:65ch">Escolhe um ou mais temas. Cada resposta é corrigida logo, com a explicação. As perguntas são as mesmas do simulado; se queres fazer o simulado "às cegas", faz primeiro o simulado e só depois o treino.</p>
+<div class="chips" id="chips"></div>
+<div id="trainQ"></div>
+</div></section>
+
+<style>
+.rv{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,340px),1fr));gap:18px;margin-top:20px}
+.rc{border-top:3px solid var(--sl);padding-top:12px}
+.rc h3{font-size:22px;margin-bottom:4px}
+.rc .w{font-size:13px;color:var(--red);font-weight:700}
+.rc ul{padding-left:18px;margin:8px 0 0}.rc li{margin:5px 0;font-size:15px}
+</style>
+<section class="view" id="rev"><div class="wrap">
+<h1 style="font-size:clamp(30px,4vw,44px)">Revisão rápida por tema</h1>
+<p style="color:var(--mut);max-width:65ch">O essencial de cada tema, com base na documentação oficial do O11. Lê primeiro os temas com mais perguntas.</p>
+<div class="rv" id="revList"></div>
+</div></section>
+
+<script>
+{
+const T={
+cv:["Client Variables",1],sl:["Screen Lifecycle",3],db:["Debugging and Monitoring",2],en:["Entities & Data Types",4],rel:["Data Relationships",2],ag:["Aggregates",6],fs:["Fetching Data on Screens",4],ca:["Client and Server Actions",2],fv:["Form Validations",4],lf:["Logic Flows & Exceptions",5],sw:["Screen Widgets",9],be:["Blocks and Events",4],md:["Modular Dependencies",2],rb:["Role-based Security",2]};
+
+const Q=[
+{t:"cv",q:`Estás a criar Client Variables numa app Reactive. Qual destes Data Types <b>não</b> pode ser usado?`,o:[`Text`,`Integer`,`Binary Data`,`Employee Identifier`],a:2,e:`As Client Variables só aceitam tipos básicos <b>sem o Binary Data</b>. Text e Integer são básicos, e os Identifiers também são aceites (por exemplo, City Identifier). Listas, Structures e Records também não são aceites.`},
+
+{t:"sl",q:`O Block <b>StarRating</b> tem o Input Parameter <code>Stars</code>. Dentro do Block, uma Client Action faz <code>Assign Stars = 4</code> quando o utilizador clica numa estrela. O que acontece?`,o:[`Corre o OnParametersChanged do Block`,`O OnParametersChanged não corre (só corre quando é o pai a mudar o valor), mas o Block faz Render porque os seus dados mudaram`,`O ecrã pai recebe Stars = 4 automaticamente`,`Dá erro, porque os Input Parameters não podem ser alterados`],a:1,e:`A documentação é clara: o OnParametersChanged corre quando o <b>pai</b> muda um input do Block; mudanças feitas dentro do Block não o disparam. Qualquer mudança nos dados dispara o Render. E o pai não recebe nada: para avisar o pai é preciso um <b>Event</b>.`},
+{t:"sl",q:`No OnReady do ecrã adicionaste um listener ao evento <code>resize</code> da janela (window). Onde o deves remover, para não ficar ativo depois de sair do ecrã?`,o:[`OnRender`,`OnDestroy`,`OnInitialize`,`OnAfterFetch`],a:1,e:`O <b>OnDestroy</b> corre antes de o ecrã ou Block sair do DOM, e serve para remover listeners, destruir componentes de terceiros e limpar o DOM. O OnRender repete-se a cada mudança de dados; o OnInitialize e o OnAfterFetch são de outras fases.`},
+{t:"sl",q:`Um ecrã contém um Block (sempre visível). Qual é a ordem dos eventos quando o ecrã abre?`,o:[`Ecrã Initialize → Ecrã Ready → Block Initialize → Block Ready → Ecrã Render → Block Render`,`Ecrã Initialize → Block Initialize → Block Ready → Block Render → Ecrã Ready → Ecrã Render`,`Block Initialize → Ecrã Initialize → Ecrã Ready → Block Ready → Ecrã Render → Block Render`,`Ecrã Initialize → Block Initialize → Ecrã Ready → Block Ready → Ecrã Render → Block Render`],a:1,e:`Usa as regras: o Initialize do ecrã vem primeiro; nos Blocks, o <b>Ready e o Render correm antes</b> do Ready e do Render do pai (o ecrã só está pronto quando as peças lá dentro estão prontas). Só a opção B cumpre tudo.`},
+
+{t:"db",q:`Estás a depurar e paraste no nó <b>Run Server Action CalculateTotal</b>, que não tem nenhum breakpoint lá dentro. Carregas em <b>Step Over (F10)</b>. O que acontece?`,o:[`Entra na CalculateTotal e para no primeiro nó dela`,`Executa a CalculateTotal toda e para no nó seguinte do fluxo atual`,`Corre tudo até ao fim do pedido`,`Sai da ação atual e volta a quem a chamou`],a:1,e:`O Step Over executa o nó atual por inteiro (incluindo a ação chamada) e para no próximo nó do mesmo fluxo. Entrar na ação é o Step Into (F11); sair para quem chamou é o Step Out; correr até ao próximo breakpoint é o Continue (F9).`},
+{t:"db",q:`A depurar uma app Reactive, queres ver o valor atual de <code>Client.Theme</code>. Em que separador do Debugger o encontras?`,o:[`Locals`,`Client`,`Widgets`,`Threads`],a:1,e:`O separador <b>Client</b> mostra as Client Variables. Locals mostra as variáveis e parâmetros do fluxo atual, Widgets mostra os widgets do ecrã e Threads mostra a pilha de execução.`},
+
+{t:"en",q:`Na Entity <b>Product</b> queres guardar o preço de venda (ex.: 19,99 €). Que Data Type é o mais adequado?`,o:[`Integer`,`Text`,`Currency`,`Long Integer`],a:2,e:`<b>Currency</b> é o tipo básico pensado para valores monetários, com casas decimais. Integer e Long Integer não têm decimais, e Text não permite fazer contas nem ordenar corretamente.`},
+{t:"en",q:`Tens a Static Entity <b>OrderStatus</b> (Pending, Shipped, Delivered). O cliente quer que um administrador possa <b>acrescentar um novo estado</b> através de um ecrã da app. Como?`,o:[`Com a Entity Action CreateOrderStatus`,`Não é possível em runtime: uma Static Entity só tem a Entity Action Get; os registos definem-se no Service Studio e publica-se`,`Com um Aggregate que insere o registo`,`Fazendo Refresh Data à Static Entity`],a:1,e:`Os registos de uma Static Entity são definidos em design time e só existe a ação <b>Get</b>. Se os estados têm de ser geridos em runtime, deve ser uma Entity normal. Um Aggregate só lê dados, e o Refresh Data só volta a correr consultas.`},
+{t:"en",q:`Uma Server Action recebe a resposta de uma API externa (nome, morada, NIF) e só precisas desses dados <b>em memória</b> para os mostrar, sem os gravar na base de dados. Onde os guardas?`,o:[`Numa Entity`,`Numa Static Entity`,`Numa Structure`,`Numa Client Variable`],a:2,e:`Uma <b>Structure</b> define um formato de dados em memória, sem tabela na base de dados. Uma Entity cria uma tabela; uma Static Entity tem valores fixos; e as Client Variables não aceitam Structures (só tipos básicos e Identifiers).`},
+{t:"en",q:`A Server Action <b>GetProductsByCategory</b> tem de devolver vários Products. Que Data Type deve ter o Output Parameter?`,o:[`Product Identifier`,`Product List (lista de registos Product)`,`Text`,`Product (um só registo)`],a:1,e:`Para devolver vários registos usa-se uma <b>lista</b> (Record List de Product). Um Identifier é só o Id de um registo, e um Product Record guarda só um registo.`},
+
+{t:"rel",q:`Tens de modelar: "Um Department tem muitos Employees; cada Employee pertence a um só Department". Como?`,o:[`Atributo EmployeeId (Employee Identifier) na Entity Department`,`Atributo DepartmentId (Department Identifier) na Entity Employee`,`Uma Entity de ligação DepartmentEmployee`,`Uma Static Entity Department`],a:1,e:`Numa relação 1 para N, a referência fica do lado do <b>"muitos"</b>: cada Employee guarda o DepartmentId. A Entity de ligação só é precisa em N para N; e EmployeeId no Department só permitiria um Employee por Department.`},
+{t:"rel",q:`A Entity Order tem <code>CustomerId</code> com Delete Rule = <b>Ignore</b>. Apagas um Customer que tem Orders. O que acontece?`,o:[`Dá uma Database Exception e nada é apagado`,`As Orders desse Customer também são apagadas`,`O Customer é apagado e as Orders ficam com um CustomerId que aponta para um registo que já não existe`,`O CustomerId das Orders passa automaticamente a NullIdentifier()`],a:2,e:`Com <b>Ignore</b>, a plataforma apaga o Customer e não faz nada às Orders: ficam "órfãs", a apontar para um registo inexistente. Protect daria exceção (A); Delete apagaria as Orders (B). Ignore não limpa o valor (D).`},
+
+{t:"ag",q:`Queres uma lista de Orders com o nome do Customer, mas só das Orders que <b>têm</b> Customer associado. Que tipo de Join usas entre Order e Customer?`,o:[`With or Without`,`Only With`,`Não é possível juntar duas Entities`,`Group By Customer`],a:1,e:`<b>Only With</b> só devolve as linhas que têm correspondência dos dois lados. With or Without devolve também as Orders sem Customer. O Group By serve para agrupar e contar, não para juntar.`},
+{t:"ag",q:`Num Aggregate de Products, fizeste <b>Group By Category</b> e acrescentaste um Count. Agora queres mostrar também <code>Product.Name</code>. O que acontece?`,o:[`Aparece normalmente`,`Não fica disponível: depois do Group By só ficam os atributos agrupados e os calculados com funções de agregação (Count, Sum...)`,`Aparece só o nome do primeiro Product`,`Fica disponível se Max Records = 1`],a:1,e:`Ao agrupar, cada linha representa um <b>grupo</b>, e não um Product. Por isso só ficam a coluna agrupada e as colunas agregadas. Para ver nomes, não agrupes, ou faz outro Aggregate.`},
+{t:"ag",q:`Queres saber o <b>total gasto</b> por cada Customer, somando o atributo <code>Order.Total</code>. Como configuras o Aggregate?`,o:[`Count de Order.Id`,`Group By Customer + Sum de Order.Total`,`Average de Order.Total sem Group By`,`Max de Order.Total`],a:1,e:`O <b>Group By Customer</b> cria uma linha por Customer e o <b>Sum</b> soma os totais de cada grupo. O Count conta encomendas, o Average dá a média e o Max dá só a maior.`},
+{t:"ag",q:`Que Filter mostra só as Orders dos <b>últimos 30 dias</b>?`,o:[`Order.OrderDate >= AddDays(CurrDate(), 30)`,`Order.OrderDate >= AddDays(CurrDate(), -30)`,`Order.OrderDate <= AddDays(CurrDate(), -30)`,`Order.OrderDate = CurrDate() - 30`],a:1,e:`<code>AddDays(CurrDate(), -30)</code> é a data de há 30 dias, e <code>>=</code> fica com tudo a partir dela. A opção A aponta para o futuro; a C dá as Orders <b>mais antigas</b> que 30 dias; a D não é uma expressão de data válida para isto.`},
+{t:"ag",q:`Numa <b>Client Action</b> de um ecrã Reactive, queres consultar a Entity Employee (da base de dados) para validar um valor. O que é correto?`,o:[`Arrastas um Aggregate para a Client Action, tal como numa Server Action`,`Não se usa um Aggregate sobre Entities da base de dados numa Client Action: usa-se um Aggregate do ecrã, ou uma Server Action (que faz a consulta) chamada pela Client Action`,`Usas um Refresh Data dentro da Client Action para criar a consulta`,`Guardas a Entity numa Client Variable`],a:1,e:`As consultas à base de dados correm no <b>servidor</b>: ficam num Aggregate do ecrã ou dentro de uma Server Action, que a Client Action chama. (Em apps Mobile, os Aggregates de cliente só existem para Local Storage Entities.)`},
+{t:"ag",q:`Queres a lista dos Customers que <b>nunca fizeram</b> nenhuma Order. Como?`,o:[`Join Only With entre Customer e Order + Filter Order.Id = NullIdentifier()`,`Join With or Without entre Customer e Order + Filter Order.Id = NullIdentifier()`,`Join With or Without sem Filter`,`Join Only With + Count = 0`],a:1,e:`O <b>With or Without</b> mantém os Customers sem Orders (nesses, os atributos da Order vêm vazios). O Filter <code>Order.Id = NullIdentifier()</code> fica só com esses. Com Only With, esses Customers nem apareciam.`},
+
+{t:"fs",q:`Um ecrã tem dois Aggregates At Start: <b>GetSales</b> (lento) e <b>GetCountries</b> (rápido). O GetCountries está por baixo do GetSales na árvore do ecrã. O que acontece?`,o:[`O GetCountries espera que o GetSales termine`,`Começam os dois ao mesmo tempo; cada um mostra os dados quando termina, e a ordem na árvore não conta`,`Corre só o primeiro da árvore`,`O ecrã só aparece quando os dois terminarem`],a:1,e:`Os Aggregates e Data Actions At Start começam <b>em paralelo</b> depois de o ecrã carregar. Cada um faz o seu OnAfterFetch e Render quando chega. O ecrã aparece logo com os recursos estáticos.`},
+{t:"fs",q:`Queres mostrar um spinner <b>só enquanto</b> os dados do Aggregate GetProducts estão a carregar. Que condição pões no If (ou no Visible) do spinner?`,o:[`GetProducts.List.Empty`,`not GetProducts.IsDataFetched`,`GetProducts.Count = 0`,`GetProducts.IsDataFetched`],a:1,e:`O <b>IsDataFetched</b> é False até os dados chegarem, por isso <code>not IsDataFetched</code> é verdade só durante o carregamento. List.Empty e Count = 0 também são verdade quando não há registos, mesmo depois de carregar.`},
+{t:"fs",q:`A Data Action <b>GetWeather</b> do ecrã tem o Output Parameter <b>Temperature</b>. Como mostras a temperatura num widget Expression?`,o:[`GetWeather.List.Current.Temperature`,`GetWeather.Temperature`,`Temperature`,`Client.Temperature`],a:1,e:`Os outputs de uma Data Action leem-se com <code>NomeDaDataAction.NomeDoOutput</code>. Não há List (isso é dos Aggregates), o nome sozinho não existe no scope do ecrã, e não é uma Client Variable.`},
+{t:"fs",q:`Uma List mostra Products com "scroll infinito": o Aggregate tem <code>Max. Records = MaxRecords</code> (variável, começa em 20). O que pões no evento <b>On Scroll Ending</b> da List?`,o:[`Só um Refresh Data do GetProducts`,`Assign MaxRecords = MaxRecords + 20 e depois Refresh Data do GetProducts`,`Assign StartIndex = StartIndex + 20 e Refresh Data`,`Navegar outra vez para o mesmo ecrã`],a:1,e:`Para <b>acrescentar</b> registos aos que já estão na lista, aumenta-se o Max. Records e volta-se a buscar. Mudar o StartIndex (C) troca de página em vez de acrescentar; só Refresh Data (A) traria os mesmos 20.`},
+
+{t:"ca",q:`A Server Action <b>CreateInvoice</b> tem o Input Parameter <b>Notes</b> com Is Mandatory = No e um Default Value. Quem a chama não preenche o Notes. O que acontece?`,o:[`Dá erro em runtime`,`O Notes fica com o Default Value definido (ou o valor por defeito do Data Type, se não houver)`,`O Notes vai buscar uma variável com o mesmo nome a quem chamou`,`O Service Studio não deixa publicar`],a:1,e:`Um Input <b>opcional</b> pode ficar por preencher: usa o Default Value. Só os Inputs obrigatórios têm de receber argumento. Uma ação nunca "vê" as variáveis de quem a chama.`},
+{t:"ca",q:`Dentro de uma <b>Data Action</b>, queres chamar a Client Action global <b>FormatName</b>. É possível?`,o:[`Sim, como em qualquer ação`,`Não: a Data Action corre no servidor e só chama Server Actions; cria a lógica numa Server Action (ou formata no cliente)`,`Só se a FormatName tiver Function = Yes`,`Só em apps Mobile`],a:1,e:`A Data Action corre no <b>servidor</b>, e o servidor nunca chama lógica de cliente (a cozinha não vai à mesa). Function = Yes não muda o lado em que a ação corre.`},
+
+{t:"fv",q:`Um Input tem Input Type = <b>Email</b> e está dentro de um Form. O utilizador escreve <code>joana.gmail.com</code> e carrega em Gravar (Built-In Validations = Yes). O que acontece?`,o:[`Nada, porque o campo não é Mandatory`,`As Built-in Validations marcam o Input como inválido (formato de email errado), aparece a mensagem e o Form.Valid fica False`,`A ação não corre`,`O valor é corrigido automaticamente`],a:1,e:`As Built-in Validations verificam o <b>Mandatory e o Data Type</b> (Input Type). Um email mal formado falha, mesmo sem Mandatory. A ação corre na mesma: é o teu <code>If Form.Valid</code> que decide se grava.`},
+{t:"fv",q:`No Form de edição há um botão <b>Cancelar</b>, que volta à lista sem gravar. O utilizador tem campos obrigatórios vazios e carrega em Cancelar: aparecem mensagens de erro nos campos. Como evitas isso?`,o:[`Pôr os campos com Mandatory = False`,`No On Click do botão Cancelar, pôr Built-In Validations = No`,`Tirar o botão de dentro do Form`,`Fazer Assign Form.Valid = True`],a:1,e:`O <b>Built-In Validations</b> é uma propriedade do evento de cada botão. No Cancelar, pões No e as validações não correm. Tirar o Mandatory estragava o Gravar, e o Form.Valid é só de leitura.`},
+{t:"fv",q:`Numa custom validation fizeste <code>Assign Input_Phone.ValidationMessage = "Número inválido"</code>, mas esqueceste-te do <code>Input_Phone.Valid = False</code>. O que vê o utilizador?`,o:[`A mensagem "Número inválido" junto do campo`,`Nenhuma mensagem: a ValidationMessage só aparece quando o Valid desse campo é False`,`Uma mensagem no topo do ecrã`,`Um erro de publicação`],a:1,e:`A <b>ValidationMessage</b> só é mostrada quando o <b>Valid</b> do campo está a False. E sem Valid = False, o Form.Valid também continua True e a ação grava na mesma.`},
+{t:"fv",q:`Queres obrigar o utilizador a marcar a Checkbox "Aceito os termos" (variável AcceptTerms, Boolean) antes de gravar. Como?`,o:[`Pondo a Checkbox com Mandatory = True`,`Pondo o atributo da Entity com Is Mandatory = Yes`,`Com uma custom validation: If not AcceptTerms → Assign Checkbox.Valid = False + ValidationMessage, e depois If Form.Valid`,`As Built-in Validations já obrigam a marcar`],a:2,e:`Uma Checkbox desmarcada tem o valor <b>False</b>, que é um valor válido (grava sem erro, mesmo com Is Mandatory = Yes no atributo). Para obrigar a ser True, é preciso uma <b>custom validation</b>.`},
+
+{t:"lf",q:`Queres lançar a exceção <b>InvalidDiscount</b> quando o desconto passa de 50%. O que fazes primeiro?`,o:[`Usas o Raise Exception e escreves o nome à mão`,`Crias uma User Exception (separador Logic → pasta Exceptions → Add User Exception) e depois usas o Raise Exception escolhendo-a`,`Crias uma Static Entity com o nome da exceção`,`Usas uma Communication Exception`],a:1,e:`As exceções personalizadas são <b>User Exceptions</b>, que se criam no separador Logic. Depois o elemento Raise Exception lança-a, com a Exception Message. As Communication Exceptions só a plataforma as lança.`},
+{t:"lf",q:`Onde se define que ação trata as exceções que <b>ninguém</b> tratou, e qual é o valor por defeito?`,o:[`Nas propriedades de cada ecrã; por defeito é o OnInitialize`,`Na propriedade Global Exception Handler do módulo; por defeito é o On Exception do UI Flow Common`,`No Service Center; por defeito não há nenhum`,`Numa Client Variable; por defeito é vazia`],a:1,e:`O <b>Global Exception Handler</b> é uma propriedade do módulo e, por defeito, aponta para o <b>On Exception do UI Flow Common</b>. É o último recurso, depois da cadeia de chamadas e do On Exception do UI Flow do ecrã.`},
+{t:"lf",q:`Uma ação tem dois Exception Handlers: <b>Database Exception</b> e <b>All Exceptions</b>. Lá dentro, um Raise Exception lança a User Exception <b>LimitExceeded</b>. Que handler corre?`,o:[`Database Exception`,`All Exceptions`,`Os dois`,`Nenhum: as User Exceptions vão sempre para o Global Exception Handler`],a:1,e:`Não há handler de User Exception nem de LimitExceeded, e a Database Exception não é "pai" de uma User Exception. O <b>All Exceptions</b> apanha tudo o que não tem um handler mais específico.`},
+{t:"lf",q:`Um For Each percorre uma lista com <b>5</b> registos e tem <b>Start Index = 2</b> (Maximum Iterations por defeito). Quantas vezes corre o ramo Cycle?`,o:[`5`,`2`,`3`,`4`],a:2,e:`Os índices começam em 0, por isso são 0, 1, 2, 3, 4. Com Start Index = 2, percorre os índices <b>2, 3 e 4</b>: 3 vezes. O Maximum Iterations por defeito é o Length da lista, por isso não corta nada.`},
+{t:"lf",q:`Uma exceção acontece a meio de uma Server Action e é tratada pelo Exception Handler dessa ação. Depois do handler, o que acontece ao fluxo?`,o:[`Volta ao nó a seguir ao que falhou e continua`,`Continua no fluxo do handler até ao End desse fluxo, sem voltar ao ponto onde falhou`,`Repete o nó que falhou`,`Corre também o On Exception do UI Flow`],a:1,e:`Uma exceção <b>interrompe</b> o fluxo. Quando um handler a trata, a execução segue pelo fluxo do handler até ao seu End. Não volta atrás nem repete (não há retry automático), e mais nenhum handler é chamado.`},
+
+{t:"sw",q:`Um Dropdown tem Options = <code>GetCategories.List</code> e Options Value = <code>Category.Id</code>. De que tipo deve ser a variável ligada à propriedade <b>Variable</b>?`,o:[`Text`,`Category Identifier`,`Category List`,`Boolean`],a:1,e:`A Variable guarda o <b>valor</b> da opção escolhida, que é o Options Value (o Id). Por isso tem de ser <b>Category Identifier</b>. O texto mostrado vem do Options Text, mas não é o que fica guardado.`},
+{t:"sw",q:`Dentro de uma Table ligada a <code>GetOrders.List</code>, queres mostrar o total de cada linha num widget Expression. O que escreves?`,o:[`GetOrders.List.Order.Total`,`GetOrders.List.Current.Order.Total`,`Order.Total`,`GetOrders.List[0].Order.Total`],a:1,e:`Dentro da Table, o <b>Current</b> é o registo da linha que está a ser desenhada. <code>List[0]</code> mostraria sempre o primeiro registo em todas as linhas. (Lembra-te: o Source da Table é a List, não a List.Current.)`},
+{t:"sw",q:`Num ecrã com paginação, o Aggregate tem Max. Records = 10 e há 47 Orders. O que deve ter a propriedade <b>TotalCount</b> do widget Pagination?`,o:[`GetOrders.List.Length`,`GetOrders.Count`,`MaxRecords`,`StartIndex + MaxRecords`],a:1,e:`O <b>Count</b> dá o total de registos (47), sem o limite do Max. Records. O List.Length seria só 10 (os da página atual), e a paginação pensaria que só há uma página.`},
+{t:"sw",q:`Num Radio Group com três Radio Buttons (Pequeno, Médio, Grande), onde fica guardada a opção escolhida?`,o:[`Na propriedade Variable de cada Radio Button`,`Na propriedade Variable do Radio Group; cada Radio Button tem o seu Value`,`Numa Client Variable criada automaticamente`,`No Label de cada Radio Button`],a:1,e:`O <b>Radio Group</b> tem a Variable (uma só para o grupo) e cada <b>Radio Button</b> tem o Value que é atribuído a essa variável quando é escolhido.`},
+{t:"sw",q:`Queres mostrar num widget Image a fotografia que está num endereço da internet (ex.: https://.../foto.jpg). Que Type escolhes e que propriedade preenches?`,o:[`Type Static, propriedade Image`,`Type External URL, propriedade URL`,`Type Binary Data, propriedade Image Content`,`Type Static, propriedade Default Image`],a:1,e:`Para um endereço da internet usa-se <b>External URL</b> com a propriedade <b>URL</b>. Static usa uma imagem da pasta Images do módulo; Binary Data usa os bytes (Image Content), por exemplo de uma Entity.`},
+{t:"sw",q:`Num Form de login, queres que carregar na tecla <b>Enter</b> num Input dispare o botão Entrar. Que propriedade do Button usas?`,o:[`Enabled = True`,`Is Form Default = Yes`,`Built-In Validations = Yes`,`Visible = True`],a:1,e:`O <b>Is Form Default</b> faz do botão a ação por defeito do Form, disparada com o Enter. (O Link não tem esta propriedade; o Button tem.)`},
+{t:"sw",q:`Queres mostrar no ecrã "Olá, " seguido do nome do utilizador, que vem de uma variável. Que widget usas?`,o:[`Text`,`Expression`,`Label`,`Placeholder`],a:1,e:`O <b>Expression</b> mostra o resultado de uma expressão calculada em runtime (ex.: <code>"Olá, " + UserName</code>). O Text é texto fixo; o Label está ligado a um Input; o Placeholder é uma área de um Block.`},
+{t:"sw",q:`Num Input de pesquisa, queres mostrar o texto cinzento "Pesquisar por nome..." enquanto está vazio. Que propriedade usas?`,o:[`Label`,`Prompt`,`Variable`,`Max Length`],a:1,e:`A propriedade <b>Prompt</b> mostra um texto de ajuda dentro do Input enquanto ele está vazio, e desaparece quando o utilizador escreve. Não é guardado na Variable.`},
+{t:"sw",q:`Um Switch "Receber notificações" tem de ficar ligado a uma variável. De que tipo?`,o:[`Text`,`Integer`,`Boolean`,`Date`],a:2,e:`O <b>Switch</b> (tal como a Checkbox) só tem dois estados, ligado e desligado, por isso a variável é <b>Boolean</b>: True ou False.`},
+
+{t:"be",q:`O Block <b>Rating</b> tem o Event <b>Rated</b> com o Input Parameter <b>Stars</b>. No ecrã, criaste o Handler com New Client Action. Como lês o número de estrelas dentro desse Handler?`,o:[`Client.Stars`,`Rating.Stars`,`Pelo Input Parameter Stars da Client Action do Handler`,`Não é possível: os eventos não passam valores`],a:2,e:`Os parâmetros do evento chegam ao Handler como <b>Input Parameters</b> da Client Action (tal como o NewStartIndex da Pagination ou o SortBy do OnSort). O ecrã não vê os dados de dentro do Block.`},
+{t:"be",q:`O Block <b>ProductCarousel</b> precisa da lista de Products em destaque. O ecrã onde vai ser usado tem um Aggregate GetFeatured. O que é correto?`,o:[`O Block usa diretamente o GetFeatured do ecrã`,`O Block tem o seu próprio Aggregate (ou recebe os dados por Input Parameter); não vê os Aggregates do ecrã`,`Guardas a lista numa Client Variable`,`Não é possível ter dados num Block`],a:1,e:`Cada Block tem o seu próprio <b>scope</b>: não vê os Aggregates nem as variáveis do ecrã. Ou tem o seu Aggregate, ou recebe os dados do pai por Input Parameter. As Client Variables não aceitam listas.`},
+{t:"be",q:`O Event <b>OnClose</b> de um Block tem <b>Is Mandatory = No</b>, e o ecrã <b>não</b> definiu Handler para ele. Dentro do Block, um Trigger Event dispara o OnClose. O que acontece?`,o:[`Erro em runtime`,`Nada acontece, sem erro: ninguém está a ouvir o evento`,`A exceção vai para o Global Exception Handler`,`A app não publica`],a:1,e:`Com Is Mandatory = No, o Handler é <b>opcional</b>. O evento é disparado, mas ninguém o trata, e não há erro. Com Yes, o Service Studio obrigava a definir o Handler.`},
+{t:"be",q:`O Block <b>Header</b> está no módulo Shop_UI e queres usá-lo no módulo Shop. O que é preciso?`,o:[`Copiar o Block para o Shop`,`Pôr o Block com Public = Yes, publicar o Shop_UI e, no Shop, adicioná-lo em Manage Dependencies; a dependência fica strong`,`Só funciona se o Shop_UI for uma Library`,`Adicioná-lo em Manage Dependencies; a dependência fica weak`],a:1,e:`No O11, <b>qualquer módulo</b> pode expor um Block com Public = Yes (a regra das Libraries é do ODC). Os Blocks estão na lista das dependências <b>strong</b>.`},
+
+{t:"md",q:`O módulo Shop usa do módulo Catalog <b>apenas</b> a Entity Product e o Screen ProductDetail. Que tipo de dependência tem o Shop do Catalog?`,o:[`Strong, porque usa uma Entity`,`Weak, porque Entities e Screens estão os dois na lista weak`,`Strong, porque usa um Screen`,`Metade strong, metade weak`],a:1,e:`Entities (de base de dados, Static, Local Storage), <b>Screens</b>, Service Actions e Structures são weak. Como <b>nenhum</b> dos elementos usados é strong, a dependência é <b>weak</b>. Bastava um Block ou uma Server Action para ficar strong.`},
+{t:"md",q:`Numa app Reactive, o colega do módulo produtor acrescentou um Input Parameter <b>obrigatório</b> a um Block público e publicou. O que acontece no teu módulo consumidor?`,o:[`Nada, porque só mudou o Block`,`Fica só outdated: basta republicar`,`É uma mudança incompatível: Manage Dependencies → Refresh, adaptar a lógica (TrueChange, preencher o novo parâmetro) e republicar`,`Atualiza sozinho, porque os Blocks são weak`],a:2,e:`Em Reactive e Mobile, mudar um Input Parameter de um Block ou Screen é <b>incompatível</b>. O consumidor tem de fazer Refresh da dependência, adaptar (dar valor ao novo parâmetro) e republicar. Os Blocks são strong, não weak.`},
+
+{t:"rb",q:`Nas propriedades de um ecrã, na secção Roles, só está marcado <b>Anonymous</b>. Quem pode abrir o ecrã?`,o:[`Só quem não fez login`,`Toda a gente: com ou sem login, com qualquer Role`,`Só os utilizadores Registered`,`Ninguém, porque falta marcar um Role personalizado`],a:1,e:`O Anonymous é o Role mais geral: deixa entrar qualquer utilizador, incluindo quem não fez login, e ao marcá-lo todos os Roles ficam associados. Não "exclui" quem tem login.`},
+{t:"rb",q:`Criaste o Role <b>Supervisor</b> e publicaste. Onde atribuis esse Role a uma pessoa concreta, sem escrever lógica?`,o:[`No Service Center, em Roles`,`Na aplicação Users, onde o Role aparece depois de publicar`,`Numa Client Variable`,`Nas propriedades do ecrã`],a:1,e:`Depois de publicares, o Role aparece na aplicação <b>Users</b>, onde se atribui aos utilizadores. Por lógica, usa-se o <code>GrantSupervisorRole</code>. As propriedades do ecrã só dizem que Roles podem abrir o ecrã.`}
+];
+
+const REV=[
+["sw","Screen Widgets",["Table: Source = <code>GetX.List</code>; nas células usa-se <code>GetX.List.Current</code>.","Built-in Validations marcam e mostram erros, mas não param a ação: é preciso <code>If Form.Valid</code>.","Form.Valid é só de leitura; Input.Valid pode ser atribuído.","If não desenha o ramo falso: um Block nesse ramo não corre os seus Aggregates.","Popup nunca fecha sozinho: Assign da variável Show Popup = False.","Pagination: TotalCount = <code>GetX.Count</code>; Handler OnNavigate com o NewStartIndex do evento → Assign StartIndex + Refresh Data.","Sorting: Sort Attribute nas Header Cells; ClickedColumn (evento) → SortBy (ação) → TableSort + Dynamic Sort no Aggregate.","Image: Static (pasta Images), External URL (URL) ou Binary Data (Image Content); SVG não suportado como Binary Data.","Icon não tem On Click: põe-se dentro de um Link ou Button."]],
+["lf","Logic Flows & Exceptions",["A exceção sobe pela cadeia de chamadas → On Exception do UI Flow → Global Exception Handler (por defeito o do UI Flow Common).","Ganha o handler mais específico; All Exceptions é o último recurso.","Abort Transaction = Yes desfaz toda a transação; só existe em handlers do servidor.","Communication Exception: só Reactive/Mobile, só a plataforma lança (Server Request Timeout).","Database Exception: Unique Index, tipo errado, Delete Rule Protect.","Switch: corre o primeiro verdadeiro pela prioridade; Otherwise sem condição.","For Each: Record List obrigatória, Start Index 0, Maximum Iterations = Length; usa <code>List.Current</code>.","Ciclo ad-hoc: contador + If + Assign +1 + seta de volta; sem o Assign → ciclo infinito."]],
+["ag","Aggregates",["Joins: Only With (os dois lados), With or Without (mantém o lado principal), With.","Filters em linhas separadas combinam-se com AND.","Filtro opcional: <code>X = NullIdentifier() or Entity.XId = X</code> (com Text: <code>X = \"\"</code>).","<code>like \"%\" + X + \"%\"</code> com X vazio mostra tudo; armadilha: <code>X <> \"\" or ...</code>.","Group By: só ficam colunas agrupadas e agregadas (Count, Sum, Avg, Max, Min).","Count = total sem Max. Records; List.Length limitado pelo Max. Records.","Sorts: o primeiro manda, o segundo desempata.","Um Aggregate só lê; nunca cria, atualiza ou apaga."]],
+["en","Entities & Data Types",["Id de uma Entity: Long Integer AutoNumber; de uma Static Entity: Integer.","Static Entity: registos em design time, só a ação Get, <code>Entities.OrderStatus.Shipped</code>, Is Active para esconder.","Structure: dados em memória, sem tabela; não é Source de Aggregate.","Currency para dinheiro; listas de registos para devolver vários.","Entity Actions numa Client Action: possível, com aviso de segurança; boa prática é Server Action."]],
+["fs","Fetching Data on Screens",["At Start: Aggregates e Data Actions começam ao mesmo tempo depois de o ecrã carregar.","Only on Demand: só corre com Refresh Data.","Aggregate = fotografia: Refresh Data ao Aggregate, nunca ao widget.","OnAfterFetch: dados chegaram mas ainda não estão nos widgets.","IsDataFetched é False até chegarem; spinner com <code>not IsDataFetched</code>.","Data Action: dados complexos ou externos; corre no servidor; outputs com <code>DataAction.Output</code>."]],
+["fv","Form Validations",["Built-in: Mandatory + Data Type, só com Built-In Validations = Yes no evento do botão.","Custom: Assign <code>Input.Valid = False</code> + ValidationMessage; <code>If Form.Valid</code> só no fim.","ValidationMessage só aparece com Valid = False.","Mensagens por defeito: propriedades do módulo → Validation Messages.","Validação no cliente não é segurança: validar também na Server Action."]],
+["be","Blocks and Events",["Pai → Block: Input Parameters; Block → pai: Events (Trigger Event ou On Click direto ao evento).","Is Mandatory = Yes no evento → o pai tem de definir Handler.","Eventos sobem só um nível: Blocks aninhados precisam de estafeta.","OnParametersChanged só quando o pai muda o input; aí faz-se Refresh Data.","Traditional (armadilha): Notify/OnNotify e Ajax Refresh."]],
+["sl","Screen Lifecycle",["Ordem: Roles → Initialize → (fetch em paralelo) Ready → Render → por cada fetch: After Fetch → Render.","Navegar: Destroy do ecrã antigo só depois do Render do novo.","Ready/Render: Block antes do pai; Destroy: ecrã → Block exterior → aninhados.","Foco num input → OnReady; redirecionar/dados por defeito → OnInitialize; nunca mudar dados no OnRender."]],
+["db","Debugging and Monitoring",["F9 Continue, F10 Step Over, F11 Step Into, Shift+F11 Step Out.","O debugger mostra datas em UTC.","Produtor: Debugger → Select Entry Module = consumidor; Service Action: \"(this module)\" e sem Step Into.","Erros da app em uso: Service Center → Monitoring → Errors.","TrueChange: erro impede publicar; warning não."]],
+["ca","Client and Server Actions",["UI (Message, navegar, variáveis do ecrã) → Client Action; base de dados → Server Action.","Server Action nunca chama Client Action; Data Action também não.","Server function só em expressões do servidor; Client function em expressões de ecrã.","Várias Server Actions seguidas numa Client Action → warning; agrupar numa só.","Outputs: <code>NomeDoNó.Output</code>; parâmetros passam-se como argumentos."]],
+["md","Modular Dependencies",["Expor: Public = Yes + publicar o produtor; consumir: Manage Dependencies + Apply.","Strong: Server/Client Actions, Blocks, Images, Themes, Roles... Weak: Screens, Service Actions, Entities, Structures.","Basta um elemento strong para a dependência ser strong.","Lógica de Server Action mudou → republicar o consumidor; Service Action → efeito imediato.","Missing/Incompatible → Refresh + adaptar + republicar; Input de Block/Screen em Reactive = incompatível."]],
+["rb","Role-based Security",["Anonymous: todos; Registered: todos com login.","Roles do ecrã funcionam como \"OU\": Registered + Admin deixa entrar todos com login.","Logic → Roles → Add Role; atribuir na aplicação Users.","Check/Grant/Revoke; Grant e Revoke não existem para Anonymous e Registered.","CheckRole de utilizador inativo → False; segurança a sério na Server Action."]],
+["cv","Client Variables",["Guardadas no cliente, prefixo <code>Client.</code>.","Tipos básicos e Identifiers; sem Binary, listas ou Structures.","Default Value literal; reset no logout.","Nunca dados sensíveis. Session Variables são Traditional (armadilha)."]]
+];
+
+const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
+const L="ABCD",KEY="o11sim-v1",col=["#e3120b","#2e6f8e","#1d7a46","#8a5a00","#6b3fa0"];
+const store={get(){try{return JSON.parse(localStorage.getItem(KEY))}catch(e){return null}},set(v){try{localStorage.setItem(KEY,JSON.stringify(v))}catch(e){}},del(){try{localStorage.removeItem(KEY)}catch(e){}}};
+const shuf=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
+
+function show(v){$$(".view").forEach(s=>s.classList.toggle("on",s.id==v));$$("nav button").forEach(b=>b.setAttribute("aria-current",b.dataset.v==v||(v=="res"&&b.dataset.v=="exam")));window.scrollTo(0,0)}
+$$("nav button").forEach(b=>b.onclick=()=>{if(b.dataset.v=="exam"&&!S){startOrResume();return}show(b.dataset.v)});
+$$("[data-go]").forEach(b=>b.onclick=()=>show(b.dataset.go));
+
+$("#weights").innerHTML=Object.values(T).map(([n,c])=>`<div class="wr"><span>${n}</span><i style="width:${c/9*100}%"></i><em>${c}</em></div>`).join("");
+$("#revList").innerHTML=REV.map(([k,n,b])=>`<div class="rc"><h3>${n}</h3><span class="w">${T[k][1]} pergunta${T[k][1]>1?"s":""} em 50 · ${T[k][1]*2}%</span><ul>${b.map(x=>`<li>${x}</li>`).join("")}</ul></div>`).join("");
+
+let S=store.get(),tick=null;
+function resumeNote(){$("#resumeNote").textContent=S&&!S.done?`Tens um simulado a meio (${S.ans.filter(x=>x!=null).length}/50 respondidas). O botão continua de onde paraste.`:"";$("#startBtn").textContent=S&&!S.done?"Continuar o simulado":"Começar o simulado"}
+resumeNote();
+function newExam(){const order=shuf(Q.map((_,i)=>i));S={order,opt:order.map(()=>shuf([0,1,2,3])),ans:order.map(()=>null),flag:order.map(()=>false),cur:0,end:Date.now()+7200000,done:false};store.set(S)}
+function startOrResume(){if(!S||S.done)newExam();show("exam");renderQ();runTimer()}
+$("#startBtn").onclick=startOrResume;
+
+function runTimer(){clearInterval(tick);const f=()=>{const r=Math.max(0,S.end-Date.now()),h=Math.floor(r/3600000),m=Math.floor(r/60000)%60,s=Math.floor(r/1000)%60;$("#timer").textContent=`${h}:${String(m).padStart(2,"0")}:${String(s).padStart(2,"0")}`;$("#timer").classList.toggle("low",r<600000);if(r<=0)finish()};f();tick=setInterval(f,1000)}
+
+function renderQ(){const i=S.cur,q=Q[S.order[i]],p=S.opt[i];
+$("#examQ").innerHTML=`<div class="qcard"><div class="qmeta">Pergunta ${i+1} de 50 · ${T[q.t][0]}</div><p class="qtext">${q.q}</p><div class="opts">${p.map((o,k)=>`<button class="opt" data-k="${k}" aria-pressed="${S.ans[i]===o}"><b>${L[k]}</b><span>${q.o[o]}</span></button>`).join("")}</div></div>`;
+$$("#examQ .opt").forEach(b=>b.onclick=()=>{S.ans[i]=p[+b.dataset.k];store.set(S);renderQ()});
+$("#prog").textContent=`${S.ans.filter(x=>x!=null).length}/50 respondidas`;
+$("#flagBtn").textContent=S.flag[i]?"Tirar marca":"Marcar para rever";
+$("#prevBtn").disabled=i==0;$("#nextBtn").disabled=i==49;
+$("#grid").innerHTML=S.order.map((_,k)=>`<button class="${S.ans[k]!=null?"done":""} ${S.flag[k]?"flag":""} ${k==i?"cur":""}" data-k="${k}" aria-label="Pergunta ${k+1}">${k+1}</button>`).join("");
+$$("#grid button").forEach(b=>b.onclick=()=>{S.cur=+b.dataset.k;store.set(S);renderQ()})}
+$("#prevBtn").onclick=()=>{S.cur--;store.set(S);renderQ()};
+$("#nextBtn").onclick=()=>{S.cur++;store.set(S);renderQ()};
+$("#flagBtn").onclick=()=>{S.flag[S.cur]=!S.flag[S.cur];store.set(S);renderQ()};
+document.addEventListener("keydown",e=>{if(!$("#exam").classList.contains("on")||$("#dlg").classList.contains("on"))return;if(e.key=="ArrowRight"&&S.cur<49){S.cur++;renderQ()}if(e.key=="ArrowLeft"&&S.cur>0){S.cur--;renderQ()}});
+
+$("#submitBtn").onclick=()=>{const n=S.ans.filter(x=>x==null).length,f=S.flag.filter(Boolean).length;$("#dlgTxt").textContent=(n?`Ainda tens ${n} pergunta${n>1?"s":""} por responder. `:"Respondeste a todas. ")+(f?`Tens ${f} marcada${f>1?"s":""} para rever.`:"");$("#dlg").classList.add("on");$("#dlgNo").focus()};
+$("#dlgNo").onclick=()=>$("#dlg").classList.remove("on");
+$("#dlgYes").onclick=()=>{$("#dlg").classList.remove("on");finish()};
+
+let onlyWrong=false;
+function finish(){clearInterval(tick);S.done=true;store.set(S);resumeNote();
+let ok=0;const by={};Object.keys(T).forEach(k=>by[k]=[0,0]);
+S.order.forEach((qi,k)=>{const q=Q[qi],r=S.ans[k]===q.a;by[q.t][1]++;if(r){ok++;by[q.t][0]++}});
+const pass=ok>=35;$("#bigScore").innerHTML=`${ok}<span style="font-size:.4em;color:var(--mut)">/50</span>`;
+$("#verdict").textContent=pass?"Passaste este simulado":"Ainda não: faltam "+(35-ok)+" para os 35";$("#verdict").className=pass?"pass":"fail";
+const used=Math.min(120,Math.round((7200000-Math.max(0,S.end-Date.now()))/60000));
+$("#resInfo").textContent=`${Math.round(ok/50*100)}% · tempo usado: ${used} min · mínimo para passar: 35 (70%)`;
+$("#byTopic").innerHTML=Object.entries(by).sort((a,b)=>a[1][0]/a[1][1]-b[1][0]/b[1][1]).map(([k,[g,n]])=>{const pc=g/n;return `<div class="tr"><span>${T[k][0]}</span><span class="t"><i style="width:${pc*100}%;background:${pc>=.7?"var(--ok)":"var(--red)"}"></i></span><b style="text-align:right">${g}/${n}</b></div>`}).join("");
+onlyWrong=false;renderReview();show("res")}
+function renderReview(){$("#onlyWrong").textContent=onlyWrong?"Ver todas":"Ver só as erradas";
+$("#review").innerHTML=S.order.map((qi,k)=>{const q=Q[qi],me=S.ans[k],r=me===q.a;if(onlyWrong&&r)return"";const p=S.opt[k];
+return `<div class="rq"><h4>Pergunta ${k+1} · ${T[q.t][0]} <span class="tag" style="background:${r?"var(--ok)":"var(--red)"}">${r?"Certa":me==null?"Sem resposta":"Errada"}</span></h4><p class="qtext" style="font-size:16px">${q.q}</p><div class="opts">${p.map((o,j)=>`<div class="opt ${o===q.a?"right":o===me?"wrong":""}" style="border:1px solid var(--line)"><b>${L[j]}</b><span>${q.o[o]}${o===q.a?" ✓":o===me?" ✗ (a tua)":""}</span></div>`).join("")}</div><div class="exp">${q.e}</div></div>`}).join("")||"<p>Acertaste em todas! 🎉</p>"}
+$("#onlyWrong").onclick=()=>{onlyWrong=!onlyWrong;renderReview()};
+$("#againBtn").onclick=()=>{newExam();resumeNote();show("exam");renderQ();runTimer()};
+if(S&&S.done){}
+
+const sel=new Set();let pool=[],pi=0,tOk=0,tN=0;
+$("#chips").innerHTML=`<button data-k="all" aria-pressed="false">Todos</button>`+Object.entries(T).map(([k,[n,c]])=>`<button data-k="${k}" aria-pressed="false">${n} (${Q.filter(q=>q.t==k).length})</button>`).join("");
+$$("#chips button").forEach(b=>b.onclick=()=>{const k=b.dataset.k;if(k=="all"){const on=sel.size<Object.keys(T).length;sel.clear();if(on)Object.keys(T).forEach(x=>sel.add(x))}else sel.has(k)?sel.delete(k):sel.add(k);$$("#chips button").forEach(c=>c.setAttribute("aria-pressed",c.dataset.k=="all"?sel.size==Object.keys(T).length:sel.has(c.dataset.k)));pool=shuf(Q.filter(q=>sel.has(q.t)));pi=0;tOk=0;tN=0;trainQ()});
+function trainQ(){if(!pool.length){$("#trainQ").innerHTML=`<p style="color:var(--mut)">Escolhe pelo menos um tema acima.</p>`;return}
+if(pi>=pool.length){$("#trainQ").innerHTML=`<div class="qcard"><h2 style="font-size:30px">${tOk}/${tN} certas</h2><p>Acabaste as perguntas destes temas. Revê as explicações das que erraste no separador Revisão.</p><button class="go" id="tAgain">Repetir baralhadas</button></div>`;$("#tAgain").onclick=()=>{pool=shuf(pool);pi=0;tOk=0;tN=0;trainQ()};return}
+const q=pool[pi],p=shuf([0,1,2,3]);
+$("#trainQ").innerHTML=`<div class="qcard"><div class="qmeta">${pi+1} de ${pool.length} · ${T[q.t][0]} · ${tOk}/${tN} certas</div><p class="qtext">${q.q}</p><div class="opts">${p.map((o,k)=>`<button class="opt" data-o="${o}"><b>${L[k]}</b><span>${q.o[o]}</span></button>`).join("")}</div><div id="tExp"></div></div>`;
+$$("#trainQ .opt").forEach(b=>b.onclick=()=>{if($("#tExp").innerHTML)return;const o=+b.dataset.o,r=o===q.a;tN++;if(r)tOk++;$$("#trainQ .opt").forEach(c=>{const v=+c.dataset.o;if(v===q.a)c.classList.add("right");else if(v===o)c.classList.add("wrong")});$("#tExp").innerHTML=`<div class="exp"><b style="color:${r?"var(--ok)":"var(--bad)"}">${r?"Certo!":"Não é essa."}</b> ${q.e}</div><div class="qnav"><button class="go" id="tNext">Seguinte →</button></div>`;$("#tNext").onclick=()=>{pi++;trainQ()};$("#tNext").focus()})}
+trainQ();
+}
+</script>
+</body>
+</html>
