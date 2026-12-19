@@ -6,9 +6,9 @@ Guias de estudo gratuitos para as certificações **OutSystems Associate Develop
 
 ## O que tem
 
-- **O11 (Reactive Web)** — `o11/`
+- **O11 (Reactive Web)** — `o11.html`
   Simulado de 50 perguntas em 2 horas, treino por tema e revisão rápida de cada tema.
-- **ODC (OutSystems Developer Cloud)** — `odc/`
+- **ODC (OutSystems Developer Cloud)** — `odc.html`
   Simulacro de 50 perguntas, treino por tema, treino dos pontos fracos e resumos da matéria.
 
 ## Como estudar
