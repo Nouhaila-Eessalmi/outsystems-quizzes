@@ -18,22 +18,45 @@ a.c b{display:block;font-size:24px;margin-bottom:6px}
 a.c span{color:var(--mut)}
 ol{padding-left:20px}li{margin:6px 0}
 small{color:var(--mut)}
+.lang{display:flex;gap:6px;justify-content:flex-end;margin-bottom:24px}
+.lang button{font:inherit;font-weight:700;min-width:48px;min-height:44px;border-radius:8px;border:1px solid var(--mut);background:none;color:var(--ink);cursor:pointer}
+.lang button[aria-pressed=true]{background:var(--red);border-color:var(--red);color:#fff}
+.lang button:focus-visible{outline:3px solid var(--ink);outline-offset:2px}
 </style>
 </head>
 <body><main>
-<h1>Quizzes para as certificações OutSystems Associate Developer</h1>
-<p>Dois guias de estudo gratuitos, com perguntas de cenário e explicações. Escolhe a certificação que estás a preparar.</p>
+<div class="lang" role="group" aria-label="Idioma / Language"><button type="button" data-lang="pt" lang="pt" aria-label="Português" aria-pressed="true">PT</button><button type="button" data-lang="en" lang="en" aria-label="English" aria-pressed="false">EN</button></div>
+<h1 data-en="Quizzes for the OutSystems Associate Developer certifications">Quizzes para as certificações OutSystems Associate Developer</h1>
+<p data-en="Two free study guides, with scenario questions and explanations. Choose the certification you are preparing for.">Dois guias de estudo gratuitos, com perguntas de cenário e explicações. Escolhe a certificação que estás a preparar.</p>
 <div class="cards">
-<a class="c" href="o11.html"><b>O11 · Reactive Web</b><span>Simulado de 50 perguntas em 2 horas, treino por tema e revisão rápida.</span></a>
-<a class="c" href="odc.html"><b>ODC · OutSystems Developer Cloud</b><span>Simulacro de 50 perguntas, treino por tema, treino dos pontos fracos e resumos da matéria.</span></a>
+<a class="c" href="o11.html"><b>O11 · Reactive Web</b><span data-en="Mock exam with 50 questions in 2 hours, practice by topic and quick review.">Simulado de 50 perguntas em 2 horas, treino por tema e revisão rápida.</span></a>
+<a class="c" href="odc.html"><b>ODC · OutSystems Developer Cloud</b><span data-en="Mock exam with 50 questions, practice by topic, weak-spot practice and study summaries.">Simulacro de 50 perguntas, treino por tema, treino dos pontos fracos e resumos da matéria.</span></a>
 </div>
-<h2>Como estudar</h2>
+<h2 data-en="How to study">Como estudar</h2>
 <ol>
-<li>Lê o resumo dos temas com mais perguntas.</li>
-<li>Treina por tema. Cada resposta é corrigida logo.</li>
-<li>Faz o simulado completo, sem ajuda.</li>
-<li>Revê as erradas e repete os temas mais fracos.</li>
+<li data-en="Read the summary of the topics with the most questions.">Lê o resumo dos temas com mais perguntas.</li>
+<li data-en="Practise by topic. Each answer is corrected straight away.">Treina por tema. Cada resposta é corrigida logo.</li>
+<li data-en="Take the full mock exam, with no help.">Faz o simulado completo, sem ajuda.</li>
+<li data-en="Review your wrong answers and repeat your weakest topics.">Revê as erradas e repete os temas mais fracos.</li>
 </ol>
-<p><small>Guia feito pela comunidade. Não é material oficial da OutSystems. Confirma sempre na documentação oficial. O progresso fica guardado só no teu browser.</small></p>
-</main></body>
+<p><small data-en="Community-made guide. This is not official OutSystems material. Always check the official documentation. Your progress is saved only in your browser.">Guia feito pela comunidade. Não é material oficial da OutSystems. Confirma sempre na documentação oficial. O progresso fica guardado só no teu browser.</small></p>
+</main>
+<script>
+const LANG_KEY="osq-lang";
+function firstLang(){const u=new URLSearchParams(location.search).get("lang");if(u==="pt"||u==="en")return u;
+try{const s=localStorage.getItem(LANG_KEY);if(s==="pt"||s==="en")return s}catch(e){}
+return /^pt/i.test(navigator.language||"pt")?"pt":"en"}
+let lang=firstLang();
+const tr=(pt,en)=>lang==="en"?en:pt;
+function applyStatic(){document.documentElement.lang=lang==="en"?"en":"pt-PT";
+document.querySelectorAll("[data-en]").forEach(e=>{if(e.dataset.pt===undefined)e.dataset.pt=e.innerHTML;e.innerHTML=lang==="en"?e.dataset.en:e.dataset.pt});
+document.querySelectorAll("[data-lang]").forEach(b=>b.setAttribute("aria-pressed",b.dataset.lang===lang))}
+function setLang(l){lang=l;try{localStorage.setItem(LANG_KEY,l)}catch(e){}
+try{const u=new URL(location.href);u.searchParams.set("lang",l);history.replaceState(null,"",u)}catch(e){}
+applyStatic();onLang()}
+document.querySelectorAll("[data-lang]").forEach(b=>b.addEventListener("click",()=>setLang(b.dataset.lang)));
+function onLang(){document.title=tr("Quizzes OutSystems Associate Developer","OutSystems Associate Developer Quizzes");
+document.querySelectorAll("a.c").forEach(a=>a.href=a.getAttribute("href").split("?")[0]+"?lang="+lang)}
+applyStatic();onLang();
+</script></body>
 </html>

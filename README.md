@@ -4,6 +4,8 @@ Guias de estudo gratuitos para as certificações **OutSystems Associate Develop
 
 👉 **Abrir os quizzes:** https://nouhaila-eessalmi.github.io/outsystems-quizzes/
 
+🌍 **Português e inglês:** escolhe o idioma no botão **PT / EN**, no topo de cada página.
+
 ## O que tem
 
 - **O11 (Reactive Web)** — `o11.html`
@@ -27,3 +29,18 @@ Para passar no exame, precisas de 70% (35 em 50).
 - Encontraste um erro? Abre uma *issue* neste repositório.
 
 Feito por [Nouhaila Essalmi](https://github.com/Nouhaila-Eessalmi).
+
+---
+
+# OutSystems Associate Developer Quizzes (English)
+
+Free study guides for the **OutSystems Associate Developer** certifications, in Portuguese and English.
+
+👉 **Open the quizzes in English:** https://nouhaila-eessalmi.github.io/outsystems-quizzes/?lang=en
+
+- **O11 (Reactive Web)**: mock exam with 50 questions in 2 hours, practice by topic and quick review.
+- **ODC (OutSystems Developer Cloud)**: mock exam with 50 questions, practice by topic, weak-spot practice and study summaries.
+
+Use the **PT / EN** button at the top of each page to change the language at any time.
+
+Community-made guide. **This is not official OutSystems material.** Always check the official documentation. Found a mistake? Open an *issue* in this repository.
